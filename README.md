@@ -34,7 +34,7 @@ Versi lama Claude Code pakai dua langkah:
 /plugin install anti-slop-prokem@anti-slop-prokem
 ```
 
-**claude.ai dan aplikasi desktop:** unggah `anti-slop-prokem.plugin` lewat menu plugin, atau unggah `.skill` satuan. Berkasnya dibikin pakai `python3 alat/bangun.py`, hasilnya di folder `dist/`.
+**claude.ai dan aplikasi desktop:** download `anti-slop-prokem.plugin` dari [halaman rilis](https://github.com/adenaufal/anti-slop-prokem/releases/latest), buka [halaman plugin di Claude](https://claude.ai/customize/plugins), pilih **Add**, lalu **Upload plugin**. Kalau cuma butuh satu skill, ambil file `.skill`-nya, cara upload-nya sama.
 
 **Klien lain yang ngerti format skill** (Codex, Gemini CLI, Cursor, dan lain-lain): salin folder di `skills/` yang dibutuhin. Tiap folder bisa jalan sendiri.
 
