@@ -1,0 +1,17 @@
+anti-slop-prokem
+
+Turunan dari anti-slop-writing (https://github.com/adenaufal/anti-slop-writing), MIT.
+
+Angka patokan, daftar frekuensi, bobot di skrip, dan kebiasaan.json dihitung dari
+sumber berikut. Yang ikut di repo ini cuma angka: hitungan gabungan, dan profil per
+teks (jumlah kata, kalimat, koma, ejaan yang dipakai). Teks aslinya nggak disertakan.
+
+- FineWeb-2, bagian ind_Latn, oleh Hugging Face. ODC-By 1.0.
+  https://huggingface.co/datasets/HuggingFaceFW/fineweb-2
+- reddit_indonesia_sarcastic, oleh w11wo. Apache-2.0.
+  https://huggingface.co/datasets/w11wo/reddit_indonesia_sarcastic
+- Tweet dan komentar TikTok publik berbahasa Indonesia, Desember 2026, dianonimkan
+  sebelum dihitung.
+
+Kosakata logat daerah dicek ke NusaX dan NusaWrites (IndoNLP) serta sumber yang
+disebut di docs/riset.md.

@@ -1,0 +1,12 @@
+{
+  "name": "anti-slop-prokem",
+  "description": "Skill nulis Bahasa Indonesia santai dan gaul yang nggak bau AI.",
+  "owner": { "name": "Ade Naufal Ammar" },
+  "plugins": [
+    {
+      "name": "anti-slop-prokem",
+      "source": "./",
+      "description": "Nulis dan nyunting Bahasa Indonesia santai sampai kebaca kayak orang Indonesia beneran yang ngetik, bukan AI."
+    }
+  ]
+}

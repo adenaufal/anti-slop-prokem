@@ -1,0 +1,11 @@
+{
+  "name": "anti-slop-prokem",
+  "displayName": "Anti-Slop Prokem",
+  "version": "1.0.0",
+  "description": "Nulis dan nyunting Bahasa Indonesia santai sampai kebaca kayak orang Indonesia beneran yang ngetik, bukan AI. Empat skill: nulis, benerin bau AI, tiru gaya nulis, dan kamus gaul.",
+  "author": { "name": "Ade Naufal Ammar" },
+  "homepage": "https://github.com/adenaufal/anti-slop-prokem",
+  "repository": "https://github.com/adenaufal/anti-slop-prokem",
+  "license": "MIT",
+  "keywords": ["bahasa-indonesia", "gaul", "prokem", "slang", "humanizer", "copywriting", "anti-slop"]
+}

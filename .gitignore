@@ -13,3 +13,9 @@ node_modules/
 
 # Build artifacts
 *.skill
+
+# Hasil bungkus
+dist/
+*.plugin
+__pycache__/
+*.pyc

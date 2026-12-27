@@ -1,112 +1,112 @@
-# anti-slop-writing
+# anti-slop-prokem
 
-**v4.3 · 23 Desember 2026**
+Plugin Claude buat nulis Bahasa Indonesia santai, gaul, dan prokem yang kebaca kayak ketikan orang Indonesia, bukan AI. Bahasa Indonesia doang, campur Inggris atau daerah boleh.
 
-[English](README.en.md)
+Permintaannya sama, modelnya sama: "komen reddit soal terjemahan komik eropa, tintin versi gramedia bagus tapi asterix versi sinar harapan amburadul. pake gw, 65 kata".
 
-anti-slop-writing adalah panduan yang bisa dipakai ulang untuk membantu AI menulis dan menyunting dengan lebih jelas, spesifik, dan sesuai suara penulis.
+> **Tanpa plugin:** soal terjemahan komik eropa emang beda-beda nasib sih. tintin versi gramedia menurut gw bagus, enak dibaca, ga bikin mikir "ini orang ngomong apaan". giliran asterix versi sinar harapan, amburadul parah. padahal asterix itu lucunya banyak di permainan kata, jadi kalo terjemahannya berantakan ya ambyar semua. gw bacanya sampe bingung sendiri harus ketawa di bagian mana
 
-Anda bisa memakai teksnya langsung di percakapan menulis, atau mengimpor paket `.skill` jika platform Anda mendukung impor skill.
+> **Pakai plugin:** Soal terjemahan komik Eropa gw ngerasa Tintin versi Gramedia itu bagus, enak dibaca dari awal sampe abis. Yang amburadul malah Asterix versi Sinar Harapan. Asterix kan lucunya banyak di permainan kata sama nama2 tokohnya, jadi kalo nerjemahinnya asal ya udah nggak dapet apa2. Gw nggak tau waktu itu dikejar terbit atau gimana (atau mungkin nerjemahinnya juga bukan langsung dari bahasa Prancis).
 
-## Unduh atau lihat versi Lite
+Dua-duanya keluaran asli dari uji, nggak dipoles. Yang atas nulis buat dilucu-lucuin, yang bawah kayak orang lagi mikir sambil ngetik.
 
-Pilih bahasa dan ukuran. Untuk kebanyakan orang, pilih **Full** jika platform bisa mengimpor paket; pilih **Lite** untuk menyalin teks ke chat atau kolom instruksi.
+## Isinya
 
-| Paket | Bahasa Indonesia | English |
+| Skill | Buat apa | Contoh nyuruhnya |
 |---|---|---|
-| Full | [Unduh `.skill`](https://gitlab.com/adenaufal/anti-slop-writing/-/releases/v4.3/downloads/anti-slop-writing-id.skill) · [Lihat SKILL.md](indonesian/SKILL.md) | [Download `.skill`](https://gitlab.com/adenaufal/anti-slop-writing/-/releases/v4.3/downloads/anti-slop-writing-en.skill) · [View SKILL.md](english/SKILL.md) |
-| Lite | [Unduh `.skill`](https://gitlab.com/adenaufal/anti-slop-writing/-/releases/v4.3/downloads/anti-slop-writing-id-lite.skill) · [Lihat teks Lite](indonesian/SKILL-lite.md) | [Download `.skill`](https://gitlab.com/adenaufal/anti-slop-writing/-/releases/v4.3/downloads/anti-slop-writing-en-lite.skill) · [View Lite text](english/SKILL-lite.md) |
+| `nulis-kayak-orang-indo` | nulis dari nol: caption, tweet, utas, chat, curhat, ulasan, blog, esai, naskah video, jualan, sampai chat dosen | "bikinin caption ig dong, abis naik gunung prau" |
+| `benerin-bau-ai` | nyunting draf yang kaku tanpa ngubah fakta, atau cuma nunjukin kalimat mana yang bau AI | "ini kaku banget kayak chatgpt, benerin" |
+| `tiru-gaya-nulis` | ngukur gaya nulismu dari 3-10 contoh, terus nulis ngikutin itu | "tiru gaya gue, ini tulisan2 gue: ..." |
+| `kamus-gaul` | arti kata gaul, masih hidup atau udah basi, padanan gaulnya | "menyala abangku masih dipake nggak sih" |
 
-Lihat catatan perubahan dan semua paket di [rilis v4.3](https://gitlab.com/adenaufal/anti-slop-writing/-/releases/v4.3).
+## Pasang
 
-## Pilih Full atau Lite
+**Claude Code**
 
-| | Full | Lite |
+```text
+/plugin install anti-slop-prokem --marketplace adenaufal/anti-slop-prokem
+```
+
+Versi lama Claude Code pakai dua langkah:
+
+```text
+/plugin marketplace add adenaufal/anti-slop-prokem
+/plugin install anti-slop-prokem@anti-slop-prokem
+```
+
+**claude.ai dan aplikasi desktop:** unggah `anti-slop-prokem.plugin` lewat menu plugin, atau unggah `.skill` satuan. Berkasnya dibikin pakai `python3 alat/bangun.py`, hasilnya di folder `dist/`.
+
+**Klien lain yang ngerti format skill** (Codex, Gemini CLI, Cursor, dan lain-lain): salin folder di `skills/` yang dibutuhin. Tiap folder bisa jalan sendiri.
+
+Skrip pembantunya butuh Python 3.8 ke atas, tanpa pustaka tambahan. Nggak ada Python pun skill-nya tetap jalan. Plugin ini nggak ngirim apa-apa ke mana-mana.
+
+Permintaan pendek kadang dikerjain Claude langsung tanpa buka skill. Kalau sering kejadian, tempel ini di CLAUDE.md atau instruksi Project:
+
+```text
+Kalau nulis Bahasa Indonesia santai, pakai skill nulis-kayak-orang-indo.
+```
+
+## Kenapa bukan sekadar daftar kata terlarang
+
+Claude yang sekarang udah lancar "gue", "nggak", "banget". Yang bikin ketahuan bukan katanya. Kami bandingin 168 teks buatan Claude sama jutaan kata tulisan orang Indonesia (r/indonesia, blog sebelum ChatGPT ada, esai Mojok, tweet Desember 2026):
+
+| | Orang | Claude tanpa plugin |
 |---|---|---|
-| Isinya | Panduan lengkap dan referensi per bahasa | Inti panduan untuk pemakaian ringkas |
-| Cocok untuk | Impor skill (Claude, Gemini, ChatGPT), proyek, atau instruksi yang mendukung berkas referensi | Ditempel di chat atau kolom instruksi yang lebih terbatas |
-| Perlu diketahui | Lebih panjang; batas dan dukungan berkas bergantung platform | Tetap bisa melebihi batas kolom tertentu; pilih dan tempel bagian yang muat |
+| Koma per 100 kata | sekitar 6 | 9 sampai 11 |
+| Kalimat 20 kata ke atas | 12 sampai 28% | 2 sampai 7% |
+| "dan" yang didahului koma | 11 sampai 22% | 44 sampai 58% |
+| Tweet yang berhenti tanpa tanda baca | 51% | hampir nggak ada |
 
-Tidak semua chat menerima berkas atau punya kolom instruksi khusus. Projects dan skills juga mengikuti batas serta fitur akun masing-masing. Bila ragu, salin teks Lite ke percakapan yang sedang dipakai.
+Dia juga kelewat santai. Tiap *untuk* jadi *buat* dan tiap *akan* jadi *bakal*, padahal di blog gue-lo asli *untuk* dipakai 75% dibanding *buat*, dan *tidak* nyampur sama *nggak* di 69% teks.
 
-## Mulai tanpa instalasi
+Dan idenya kembar. Sembilan sesi terpisah disuruh nulis hari pertama abis resign, lima buka dengan "aku tetap bangun jam enam" atau "setengah enam", dan empat dari lima itu bikin kopi terus "meminumnya sampai habis selagi masih panas".
 
-1. Buka [teks Lite Bahasa Indonesia](indonesian/SKILL-lite.md) atau [Lite English](english/SKILL-lite.md).
-2. Salin teks mulai dari judul utama `# Anti-Slop...`. Lewati blok metadata di bagian paling atas yang dimulai dan diakhiri dengan `---`.
-3. Tempel di awal percakapan menulis, lalu sertakan draf atau permintaan Anda.
+Jadi yang dilatih di sini ritme, keacakan, dan tau kapan berhenti:
 
-Contoh prompt:
+- **Kartu gaya.** Tiap tulisan nyontek kebiasaan ngetik satu orang asli dari 1.527 profil (angkanya doang, tanpa teksnya): berapa kalimat, yang terpanjang berapa kata, ejaannya apa, pakai kurung apa nggak. Jadi dua sesi nggak keluar kembar.
+- **Pengecek yang dikalibrasi.** `cek.py` nandain koma numpuk, kalimat rata, "bukan X, tapi Y", penutup petuah, sampai fakta yang nyelip padahal nggak ada di teks asal. Batasnya diambil dari tulisan orang, bukan kira-kira.
+- **Partikel lewat sikap.** Bukan "taburin sih sama dong", tapi kapan orang beneran pakai *kok* di awal dan *kok* di akhir.
+- **Slang ada tanggalnya.** Kata meme cuma nongol di kurang dari 1% teks 2026, jadi jatahnya nol. Kamusnya nyatet mana yang awet dan mana yang udah basi.
+- **Fakta dikunci.** Nggak ngarang nama orang, nominal, atau kutipan, soalnya yang diposting atas nama kamu. Kalau ada yang diisi sendiri, disebut di bawah teksnya.
 
-> Pakai panduan menulis di atas untuk menyunting draf ini. Pertahankan fakta, maksud, tingkat kepastian, dan suara penulis. Ubah hanya bagian yang membuatnya kurang jelas atau alami.
+Angka lengkap, sumber, dan bagian yang buktinya masih tipis ada di [docs/riset.md](docs/riset.md) dan [docs/sidik-jari.md](docs/sidik-jari.md).
 
-Jika menggunakan Claude.ai, unduh paket dari tabel dan ikuti [petunjuk resmi untuk mengimpor skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Paket `.skill` adalah arsip ZIP; jika pengunggah hanya menerima `.zip`, ubah ekstensi file menjadi `.zip` tanpa mengekstrak atau mengemas ulang. Aplikasi Gemini dan ChatGPT (Business, Enterprise, Healthcare, Edu) kini juga menerima unggahan skill; langkahnya ada di [panduan instalasi](INSTALL.md). Platform lain mungkin punya cara impor berbeda atau tidak mendukung impor skill.
+## Hasil uji
 
-## Contoh suntingan
+Dua putaran uji buta, 24 permintaan yang belum pernah dipakai, dua model. Juri dapat teks acak dan nggak dikasih tau asalnya.
 
-Contoh buatan untuk latihan editorial. Fakta sumber: hanya uji coba yang ditunda; peluncuran belum dibatalkan; tanggal baru belum ditentukan.
+| Nulis dari nol | |
+|---|---|
+| Plugin dipilih daripada anti-slop-writing-id v4.3 | 84% (101 dari 120) |
+| Plugin dipilih daripada Claude tanpa skill | 90% (108 dari 120) |
+| Seyakin apa itu tulisan orang, dibaca sendirian (0-100) | orang 92-94, plugin 52-55, skill lama 38-49, tanpa skill 37-43 |
 
-**Sebelum:** “Penundaan pelaksanaan uji coba telah dilakukan oleh tim, sementara pembatalan peluncuran belum dilakukan dan penentuan tanggal baru belum dilakukan.”
+Jadi lebih bagus jelas, tapi belum nipu. Kalau disandingin sama tulisan orang asli, juri hampir selalu bisa nebak mana yang orang. Buat nyunting draf yang udah ada, bedanya tipis: juri milihnya seimbang (53% lawan Claude tanpa skill), walau hasilnya lebih deket ke tulisan asli orangnya di 17 dari 20 percobaan.
 
-**Sesudah:** “Tim menunda uji coba. Peluncuran belum dibatalkan, dan tanggal baru belum ditentukan.”
+Jurinya juga model AI, bukan orang Indonesia. Rincian, cara ngujinya, dan batasnya ada di [docs/evaluasi.md](docs/evaluasi.md).
 
-Kata “belum” tetap dipertahankan. Mengubahnya menjadi “peluncuran tidak akan dibatalkan” akan menambahkan janji yang tidak ada di sumber.
+## Batasnya
 
-## Perubahan v4.3
+- Ini bukan alat buat ngakalin detektor AI, dan nggak ada janji lolos. Detektor juga sering salah nuduh tulisan orang.
+- Tulisan yang diklaim pengalaman pribadi tetap harus pengalaman kamu. Kalau faktanya kurang, skill-nya boleh ngisi satu-dua kejadian kecil dan bakal nyebutin mana yang isian. Ganti sama yang beneran kejadian sebelum diposting.
+- Logat daerah di sini cuma bumbu di atas Bahasa Indonesia, dan contohnya belum dibaca penutur tiap daerah. Buat teks bahasa daerah penuh ada [anti-slop-nusantara](https://github.com/adenaufal/anti-slop-nusantara).
+- Slang cepet basi. Data di sini dicek 26 Desember 2026.
+- Buat teks formal, artikel rapi, atau Bahasa Inggris, pakai [anti-slop-writing](https://github.com/adenaufal/anti-slop-writing).
 
-- Cakupan model diperbarui sampai 23 Desember 2026: GPT-6.2 Astra dan Sol, GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6, dan Sonnet 5.6, serta Gemini 4 Carbon, Hydrogen, Neon, dan Gemini Helium. Gemini 4 Argon sudah dihentikan. Grok 4.7 masih rilis teks terbaru dari SpaceXSI.
-- Aturan baru untuk hasil suntingan: bandingkan dengan teks asli, hapus kata kecil yang ditambahkan tanpa alasan, dan pertahankan ritme penulis. Draf yang dipersingkat harus tetap memuat langkah dan ketidakpastian yang dibutuhkan pembaca.
-- Pemicu tinjauan baru: frasa pencatat sumber ("tercatat di", "diidentifikasi oleh") dan klaim pengaruh ("telah membentuk diskusi tentang").
-- Catatan tentang em dash dan panjang kalimat disesuaikan, karena pengukuran November dan Desember memberi hasil yang beragam antar model dan genre.
-- Bukti awal untuk Bahasa Indonesia dari dua studi (satu studi esai kecil dan satu studi pragmatik yang hanya dibaca abstraknya), serta catatan tentang watermark teks.
-- Panduan instalasi diperbarui: Custom GPTs dihentikan, menu unggah skill di ChatGPT dan Claude berubah, skills tersedia di Google Workspace, serta perbaikan langkah GitHub Copilot, Copilot Studio, dan contoh API.
+## Ikut ngembangin
 
-Perubahan versi sebelumnya tercatat di [tag rilis](https://gitlab.com/adenaufal/anti-slop-writing/-/tags) dan riwayat commit.
+```bash
+python3 alat/bangun.py
+```
 
-## Bagi pengguna teknis
+Berkas yang dipakai bareng (`cek.py`, `gaya.py`, `partikel.md`, `tata-bahasa.md`) disunting di `sumber/`, terus perintah di atas nyalinin ke tiap skill, ngecek isinya, dan bikin paketnya.
 
-### Pasang sebagai skill
+```bash
+python3 alat/tes.py
+```
 
-Setiap skill memakai folder khusus dengan `SKILL.md` di dalamnya. Untuk memasang dari source:
-
-1. Clone repo ke lokasi kerja, lalu pilih **satu folder bahasa**: `english/` atau `indonesian/`.
-2. Salin `SKILL.md` untuk Full, atau salin `SKILL-lite.md` lalu beri nama `SKILL.md` untuk Lite. Sertakan folder `references/` dari bahasa yang sama.
-3. Gunakan nama folder skill sesuai tabel berikut. Nama ini mengikuti nilai `name` di metadata file.
-
-| Bahasa | Folder Full | Folder Lite |
-|---|---|---|
-| Bahasa Indonesia | `anti-slop-writing-id` | `anti-slop-writing-id-lite` |
-| English | `anti-slop-writing` | `anti-slop-writing-lite` |
-
-Claude Code membaca skill pribadi dari `~/.claude/skills/<nama-skill>/SKILL.md`, atau skill proyek dari `.claude/skills/<nama-skill>/SKILL.md`. Platform lain punya lokasi dan cara aktivasi masing-masing. Root repo ini adalah tempat source; file skill ada di dalam folder bahasa.
-
-Untuk adapter `AGENTS.md`, `GEMINI.md`, dan `system-prompt.md`, ikuti [panduan instalasi per platform](INSTALL.md) dan sertakan `references/` dari bahasa yang sama. Gabungkan aturan dengan instruksi yang sudah Anda punya agar tetap terjaga.
-
-### Peta sumber
-
-- `english/` dan `indonesian/`: skill Full, Lite, adapter, dan referensi untuk tiap bahasa.
-- `*/references/language-editing.md`: rute bahasa dan contoh suntingan.
-- `*/references/model-coverage.md`: catatan rilis model bertanggal, sumbernya, dan ringkasan studi pola khas model.
-- `evaluations/`: skenario sintetis dan output v4.1, serta catatan riset dan validasi v4.2 dan v4.3.
-- `scripts/build_skills.py`: validasi sumber serta build atau pemeriksaan empat paket.
-
-Bangun paket dengan `python scripts/build_skills.py`. Periksa paket yang ada tanpa menulis ulang dengan `python scripts/build_skills.py --check`.
-
-## Batas evaluasi
-
-Catatan [v4.3](evaluations/v4.3.md) merangkum sumber riset dan pemeriksaan paket untuk rilis ini; tidak ada uji generasi model baru. Uji perilaku terakhir tetap [evaluasi v4.1](evaluations/v4.1.md): 8 skenario (4 per bahasa) dan 16 output Full/Lite dari `gpt-6-luna` pada reasoning medium. Ini pemeriksaan kecil atas instruksi, bukan benchmark semua provider atau semua model. Tidak ada jaminan tulisan akan lolos detektor AI atau bahwa detektor dapat menentukan penulisnya. Angka pola khas model di [referensi model](indonesian/references/model-coverage.md) berasal dari studi pihak ketiga, hampir semuanya atas teks berbahasa Inggris. Sebagian studi itu dibuat oleh perusahaan yang menjual aplikasi bantu menulis dan belum melalui peer review.
-
-## Sumber dan kredit
-
-- Panduan bahasa: [Bahasa Indonesia](indonesian/references/language-editing.md) · [English](english/references/language-editing.md)
-- Catatan model: [rilis, tanggal, sumber, dan studi pola khas](indonesian/references/model-coverage.md)
-- [Wikipedia: Signs of AI Writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
-- Graphite (2026), [AI Tells](https://graphite.io/research/ai-tells), dengan pembaruan [Opus 5.5](https://graphite.io/research/ai-tells-opus-5-5-update) dan [Gemini 4 Argon](https://graphite.io/research/ai-tells-gemini-4-argon-update)
-- Anthropic, [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1) (definisi *mannered prose*)
-- Zavus (2026), [AI writing tells](https://zavus.ai/research/ai-writing-tells-2026/) · Mnemosyne (2026), [What gives away AI writing](https://mnemosyneresearch.com/findings/what-gives-away-ai-writing)
-- [Studi penyuntingan 1.501 abstrak](https://link.springer.com/article/10.1186/s41073-026-00269-0), Research Integrity and Peer Review (2026) · [Studi esai Bahasa Indonesia](https://journal.unpas.ac.id/index.php/pendas/article/view/65123), Pendas (2026)
-- Kobak et al. (2024), [Delving into LLM-assisted writing](https://arxiv.org/abs/2406.07016)
-- [@mkbijaksana](https://x.com/mkbijaksana/status/2027714311330627877) · Wikipedia [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup)
+Folder `evals/` isinya kasus uji buat `claude plugin eval`. Nemu kalimat yang kedengeran aneh, partikel yang salah tempat, atau slang yang udah basi? Buka issue, sebutin kamu orang mana dan umur berapa kira-kira. Koreksi penutur lebih berharga dari angka.
 
 ## Lisensi
 
-MIT. Lihat [LICENSE](LICENSE).
+[MIT](LICENSE). Turunan dari [anti-slop-writing](https://github.com/adenaufal/anti-slop-writing). Sumber data ada di [NOTICE](NOTICE).
